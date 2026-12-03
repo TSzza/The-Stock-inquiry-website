@@ -5,8 +5,8 @@ import json
 from datetime import date, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-API_HOST = "127.0.0.1"  # Set to 0.0.0.0 when exposing the API from a server.
-API_PORT = 8001  # Update frontend/index.html API_BASE_URL to match this port.
+API_HOST = "0.0.0.0"  # Set to 0.0.0.0 when exposing the API from a server.
+API_PORT = 2077  # Update frontend/index.html API_BASE_URL to match this port.
 MAX_QUERY_ROWS = 20_000
 CORS_ALLOW_ORIGIN = "*"  # For deployment, replace with the exact frontend origin.
 
@@ -124,6 +124,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send_body(405, "application/json; charset=utf-8", b'{"error":"POST /api/stock required"}')
 
     def do_POST(self) -> None:
+
+        if self.path == "/health":
+            self.send_body(200, "application/json; charset=utf-8", b'{"status":"ok"}')
+            return
+
         if self.path != "/api/stock":
             self.send_body(404, "application/json; charset=utf-8", b'{"error":"Not found"}')
             return
